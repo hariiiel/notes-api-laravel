@@ -1,0 +1,177 @@
+{
+    "info": {
+        "_postman_id": "a3f7b2c1-9e4d-4a87-8b15-7c3e1d8f9b2a",
+        "name": "Notes API - Laravel",
+        "description": "Colección de pruebas funcionales para la API REST de notas personales desarrollada con Laravel 7 + Passport. Actividad 14 - Universidad Tecmilenio Campus Villahermosa.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Sign Up",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"},
+                            {"key": "Accept", "value": "application/json"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Hector Ariel Lopez Ramos\",\n    \"email\": \"hector.lopez@tecmilenio.mx\",\n    \"password\": \"Tecm2026!\"\n}"
+                        },
+                        "url": "{{base_url}}/api/auth/signup"
+                    }
+                },
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"},
+                            {"key": "Accept", "value": "application/json"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"hector.lopez@tecmilenio.mx\",\n    \"password\": \"Tecm2026!\"\n}"
+                        },
+                        "url": "{{base_url}}/api/auth/login"
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "pm.environment.set('access_token', jsonData.access_token);"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "User",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {"key": "Authorization", "value": "Bearer {{access_token}}"},
+                            {"key": "Accept", "value": "application/json"}
+                        ],
+                        "url": "{{base_url}}/api/auth/user"
+                    }
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {"key": "Authorization", "value": "Bearer {{access_token}}"},
+                            {"key": "Accept", "value": "application/json"}
+                        ],
+                        "url": "{{base_url}}/api/auth/logout"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Notes (CRUD)",
+            "item": [
+                {
+                    "name": "List Notes",
+                    "request": {
+                        "method": "GET",
+                        "header": [{"key": "Accept", "value": "application/json"}],
+                        "url": "{{base_url}}/api/notes"
+                    }
+                },
+                {
+                    "name": "Create Note",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"},
+                            {"key": "Accept", "value": "application/json"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"title\": \"Reunion del equipo de desarrollo\",\n    \"author\": \"Hector Ariel Lopez Ramos\",\n    \"body\": \"Revision semanal del avance de la API REST.\",\n    \"classification\": \"trabajo\"\n}"
+                        },
+                        "url": "{{base_url}}/api/notes"
+                    }
+                },
+                {
+                    "name": "Show Note",
+                    "request": {
+                        "method": "GET",
+                        "header": [{"key": "Accept", "value": "application/json"}],
+                        "url": "{{base_url}}/api/notes/1"
+                    }
+                },
+                {
+                    "name": "Update Note",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"},
+                            {"key": "Accept", "value": "application/json"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"title\": \"Reunion (actualizada)\",\n    \"body\": \"Avance del 80% en la entrega final.\"\n}"
+                        },
+                        "url": "{{base_url}}/api/notes/1"
+                    }
+                },
+                {
+                    "name": "Delete Note",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [{"key": "Accept", "value": "application/json"}],
+                        "url": "{{base_url}}/api/notes/2"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Errors",
+            "item": [
+                {
+                    "name": "422 Validation",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {"key": "Content-Type", "value": "application/json"},
+                            {"key": "Accept", "value": "application/json"}
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"title\": \"\",\n    \"author\": \"Hector Ariel Lopez Ramos\",\n    \"body\": \"\",\n    \"classification\": \"invalida\"\n}"
+                        },
+                        "url": "{{base_url}}/api/notes"
+                    }
+                },
+                {
+                    "name": "401 Unauthorized",
+                    "request": {
+                        "method": "GET",
+                        "header": [{"key": "Accept", "value": "application/json"}],
+                        "url": "{{base_url}}/api/auth/user"
+                    }
+                },
+                {
+                    "name": "404 Not Found",
+                    "request": {
+                        "method": "GET",
+                        "header": [{"key": "Accept", "value": "application/json"}],
+                        "url": "{{base_url}}/api/notes/9999"
+                    }
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {"key": "base_url", "value": "http://127.0.0.1:8000"}
+    ]
+}
